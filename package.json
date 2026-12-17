@@ -6,6 +6,7 @@
   "scripts": {
     "sync:seed": "node scripts/sync-seed.mjs",
     "lint": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
     "dev": "node scripts/sync-seed.mjs && vite --host 0.0.0.0 --port 5173",
     "build": "node scripts/sync-seed.mjs && tsc --noEmit && vite build",
     "build:wp": "node scripts/sync-seed.mjs && tsc --noEmit && vite build --config vite.viewer.config.ts && vite build --config vite.admin.config.ts",

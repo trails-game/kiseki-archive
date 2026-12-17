@@ -31,10 +31,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint & validate dataset
+      - name: Lint, test & validate dataset
         run: |
           npm run lint
-          find wp-plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+          npm test
+          find wp-plugin tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/test-json-store.php
           python3 tools/validate_dataset.py
 
       - name: Build WordPress plugin & standalone web bundles
