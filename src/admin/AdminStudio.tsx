@@ -22,10 +22,15 @@ import { Graph2DView } from '../components/Graph2DView';
 
 export interface WpAdminBootConfig {
   restUrl: string;
+  historyRestUrl?: string;
   nonce: string;
   currentUser: string;
   userRoles: string[];
   frontendPreviewUrl: string;
+  frontendHistoryUrl?: string;
+  relationStudioUrl?: string;
+  historyStudioUrl?: string;
+  studioPage?: 'relation' | 'history';
   postContext?: {
     postId: number;
     postTitle: string;
@@ -1170,6 +1175,12 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
               </option>
             ))}
           </select>
+
+          {isSafeNavUrl(boot.historyStudioUrl) && (
+            <a href={boot.historyStudioUrl.trim()} className="kr-btn secondary">
+              📜 切换至大陆编年史工坊
+            </a>
+          )}
 
           {isSafeNavUrl(boot.frontendPreviewUrl) && (
             <a

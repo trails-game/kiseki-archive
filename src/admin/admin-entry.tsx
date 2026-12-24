@@ -1,8 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { AdminStudio, WpAdminBootConfig } from './AdminStudio';
+import { HistoryAdminStudio } from './HistoryAdminStudio';
 import { CptMetaBox } from './CptMetaBox';
 import '../styles.css';
+import '../history/history.css';
 import './admin.css';
 
 declare global {
@@ -21,6 +23,16 @@ function initAdmin() {
     ReactDOM.createRoot(studioEl).render(
       <React.StrictMode>
         <AdminStudio boot={boot} />
+      </React.StrictMode>
+    );
+  }
+
+  const historyStudioEl = document.getElementById('kiseki-history-admin-root');
+  if (historyStudioEl && !historyStudioEl.dataset.mounted) {
+    historyStudioEl.dataset.mounted = '1';
+    ReactDOM.createRoot(historyStudioEl).render(
+      <React.StrictMode>
+        <HistoryAdminStudio boot={boot} />
       </React.StrictMode>
     );
   }

@@ -94,6 +94,7 @@ export interface ViewerMountConfig {
   focusWpPostId?: number;
   height?: string;
   fullGraphPageUrl?: string;
+  historyPageUrl?: string;
   adminStudioUrl?: string;
   enableDemoSandbox?: boolean;
 }

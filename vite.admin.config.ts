@@ -10,7 +10,7 @@ export default defineConfig({
     __KR_EMBED_DEMO_SEED__: JSON.stringify(false),
   },
   build: {
-    outDir: path.resolve(__dirname, 'wp-plugin/kiseki-relation-graph/assets'),
+    outDir: path.resolve(__dirname, 'wp-plugin/kiseki-archive/assets'),
     emptyOutDir: false,
     cssCodeSplit: false,
     lib: {

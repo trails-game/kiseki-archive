@@ -198,7 +198,7 @@ class Kiseki_Relation_Json_Store {
 		$raw  = @file_get_contents( $file );
 		$data = is_string( $raw ) ? json_decode( $raw, true ) : null;
 		if ( ! is_array( $data ) ) {
-			error_log( '[kiseki-relation-graph] Failed to decode dataset JSON: ' . $file );
+			error_log( '[kiseki-archive] Failed to decode dataset JSON: ' . $file );
 			throw new RuntimeException( '读取图谱存储文件失败，JSON 内容损坏或不可读。' );
 		}
 		unset( $data['backupMeta'] );
@@ -617,7 +617,7 @@ class Kiseki_Relation_Json_Store {
 		$tmp = sprintf( '%s.tmp.%d.%s', $target_path, getmypid(), uniqid( '', true ) );
 		$fh  = @fopen( $tmp, 'wb' );
 		if ( false === $fh ) {
-			error_log( '[kiseki-relation-graph] Failed to open temp file for write: ' . $tmp );
+			error_log( '[kiseki-archive] Failed to open temp file for write: ' . $tmp );
 			throw new RuntimeException( '创建临时图谱文件失败，请检查 uploads 目录写权限。' );
 		}
 
@@ -627,7 +627,7 @@ class Kiseki_Relation_Json_Store {
 			while ( $written < $total ) {
 				$chunk = fwrite( $fh, substr( $encoded, $written ) );
 				if ( false === $chunk || 0 === $chunk ) {
-					error_log( '[kiseki-relation-graph] Failed writing temp file: ' . $tmp );
+					error_log( '[kiseki-archive] Failed writing temp file: ' . $tmp );
 					throw new RuntimeException( '写入临时图谱文件失败，请检查磁盘空间与权限。' );
 				}
 				$written += $chunk;
@@ -645,7 +645,7 @@ class Kiseki_Relation_Json_Store {
 
 		if ( ! @rename( $tmp, $target_path ) ) {
 			@unlink( $tmp );
-			error_log( '[kiseki-relation-graph] Atomic rename failed for target: ' . $target_path );
+			error_log( '[kiseki-archive] Atomic rename failed for target: ' . $target_path );
 			throw new RuntimeException( '原子替换图谱文件失败，请检查目录写权限。' );
 		}
 	}
@@ -749,6 +749,10 @@ class Kiseki_Relation_Json_Store {
 			if ( $rel_page && ! empty( $rel_page->ID ) ) {
 				array_unshift( $touched_post_ids, (int) $rel_page->ID );
 			}
+			$hist_page = get_page_by_path( 'history' );
+			if ( $hist_page && ! empty( $hist_page->ID ) ) {
+				array_unshift( $touched_post_ids, (int) $hist_page->ID );
+			}
 		}
 
 		$clean_pids = array();
@@ -769,6 +773,8 @@ class Kiseki_Relation_Json_Store {
 			w3tc_flush_url( home_url( '/' ) );
 			w3tc_flush_url( home_url( '/relations/' ) );
 			w3tc_flush_url( set_url_scheme( home_url( '/relations/' ), 'https' ) );
+			w3tc_flush_url( home_url( '/history/' ) );
+			w3tc_flush_url( set_url_scheme( home_url( '/history/' ), 'https' ) );
 		}
 
 		if ( ! empty( $clean_pids ) ) {

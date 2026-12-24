@@ -1,8 +1,8 @@
-# Kiseki Interactive Relationship Graph
+# 轨迹设定集 (Kiseki Archive)
 
-Interactive **3D WebGL & 2D Tactical** multi-arc relationship graph for the *Trails / Kiseki* (*轨迹*) series, packaged both as a **zero-SQL static-JSON WordPress plugin** and a standalone Vite/React web viewer.
+Interactive **3D WebGL & 2D Tactical** multi-arc relationship graph and **Zemuria Continental Chronicle (塞姆利亚大陆编年史)** for the *Trails / Kiseki* (*轨迹*) series, packaged both as a **zero-SQL static-JSON WordPress plugin** (`kiseki-archive`) and a standalone Vite/React web viewer.
 
-**Live Online Demo**: [https://trails-game.com/relations/](https://trails-game.com/relations/)
+**Live Online Demos**: [人物关系图](https://trails-game.com/relations/) · [塞姆利亚大陆编年史](https://trails-game.com/history/)
 
 [![Kiseki Interactive Relationship Graph Preview](docs/preview.png)](https://trails-game.com/relations/)
 
@@ -17,14 +17,18 @@ Interactive **3D WebGL & 2D Tactical** multi-arc relationship graph for the *Tra
 
 ## WordPress Installation
 
-1. Download **`kiseki-relation-graph.zip`** from the [Releases](../../releases) page.
+1. Download **`kiseki-archive.zip`** from the [Releases](../../releases) page.
 2. In **WP Admin → Plugins → Add New → Upload Plugin**, upload the zip and click **Activate**.
-3. Embed the graph using the **`轨迹人物势力关系图 (Kiseki Graph)`** Gutenberg block or `[kiseki_relation]` shortcode:
+3. Embed the Relationship Graph (`[kiseki_relation]`) or Continental Chronicle (`[kiseki_history]`) using their Gutenberg blocks or shortcodes:
 
 ```text
 [kiseki_relation mode="full" default_arc="kai" default_tier="supporting" default_view="3d" height="84vh"]
 
 [kiseki_relation mode="mini" focus_post_id="current" default_arc="auto" default_view="2d" height="460px" full_url="/relations/"]
+
+[kiseki_history mode="full" default_view="stream" default_density="all"]
+
+[kiseki_history mode="compact" entity="current" limit="8"]
 ```
 
 ## Development & Building from Source
@@ -35,8 +39,9 @@ npm ci
 # Start standalone Vite dev server (http://localhost:5173)
 npm run dev
 
-# Validate dataset, build WordPress assets, and package kiseki-relation-graph.zip
+# Validate datasets, build WordPress assets, and package kiseki-archive.zip
 python3 tools/validate_dataset.py
+python3 tools/validate_history.py
 npm run build:wp
 python3 tools/package_plugin.py
 ```
@@ -51,7 +56,7 @@ docker compose up -d
 ## CI & Releases
 
 - **Pull Requests & `main` (`ci.yml`)**: Runs TypeScript typechecking, PHP syntax linting (`php -l`), 189-subgraph dataset topology validation, and full web + WordPress plugin builds.
-- **Releases (`release.yml`)**: Pushing a `v*` tag (e.g. `v1.0.3`) automatically builds and attaches `kiseki-relation-graph.zip`, `kiseki-relation-web-dist.zip`, and `SHA256SUMS.txt` to the GitHub Release.
+- **Releases (`release.yml`)**: Pushing a `v*` tag (e.g. `v1.1.0`) automatically builds and attaches `kiseki-archive.zip`, `kiseki-archive-web-dist.zip`, and `SHA256SUMS.txt` to the GitHub Release.
 
 ## License
 

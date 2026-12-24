@@ -44,7 +44,7 @@ export class GraphErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error) {
-    console.error('[kiseki-relation-graph] View rendering error:', error);
+    console.error('[kiseki-archive] View rendering error:', error);
     if (this.props.onFallbackTo2D) {
       this.setState({ error: null });
       this.props.onFallbackTo2D();

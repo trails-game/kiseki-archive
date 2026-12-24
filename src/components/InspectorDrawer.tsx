@@ -15,6 +15,7 @@ import {
   getEntityTypeMeta,
   getRelationCategoryMeta,
   isSafeHttpUrl,
+  isSafeNavUrl,
   RelationRecord,
   ResolvedLink,
   ResolvedNode,
@@ -29,6 +30,7 @@ interface InspectorDrawerProps {
   allEntities: EntityRecord[];
   allRelations: RelationRecord[];
   canEdit?: boolean;
+  historyPageUrl?: string;
   onClose: () => void;
   onSelectNode: (nodeId: string) => void;
   onSwitchArc: (arcId: string) => void;
@@ -44,6 +46,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
   allEntities,
   allRelations,
   canEdit = false,
+  historyPageUrl,
   onClose,
   onSelectNode,
   onSwitchArc,
@@ -325,17 +328,30 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
         </div>
       </div>
 
-      {safeWikiUrl && (
-        <div className="drawer-footer-actions">
-          <a
-            href={safeWikiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hud-btn full-width wiki-link-btn"
-          >
-            <span>打开 trails-game.com 百科词条</span>
-            <ExternalLink size={14} />
-          </a>
+      {(safeWikiUrl || isSafeNavUrl(historyPageUrl)) && (
+        <div className="drawer-footer-actions" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {isSafeNavUrl(historyPageUrl) && (
+            <a
+              href={`${historyPageUrl}${historyPageUrl.includes('?') ? '&' : '?'}kh_entity=${encodeURIComponent(node.id)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hud-btn full-width"
+            >
+              <span>📜 查看相关大陆编年史</span>
+              <ExternalLink size={14} />
+            </a>
+          )}
+          {safeWikiUrl && (
+            <a
+              href={safeWikiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hud-btn full-width wiki-link-btn"
+            >
+              <span>打开 trails-game.com 百科词条</span>
+              <ExternalLink size={14} />
+            </a>
+          )}
         </div>
       )}
     </aside>

@@ -8,8 +8,8 @@ tools/cache/
 
 # Generated seed copies & build outputs
 public/
-wp-plugin/kiseki-relation-graph/assets/
-wp-plugin/kiseki-relation-graph/seed/
+wp-plugin/kiseki-archive/assets/
+wp-plugin/kiseki-archive/seed/
 *.zip
 *.xlsx
 SHA256SUMS.txt

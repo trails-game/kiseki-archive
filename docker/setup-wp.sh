@@ -43,8 +43,9 @@ RewriteRule . /index.php [L]
 # END WordPress
 EOF
 
-# Activate Kiseki Interactive Relationship Graph plugin
-wp plugin activate kiseki-relation-graph --allow-root
+# Activate Kiseki Archive plugin (deactivate legacy slug if present)
+wp plugin deactivate kiseki-relation-graph --allow-root 2>/dev/null || true
+wp plugin activate kiseki-archive --allow-root
 
 # Create full-page /relations/ page if missing
 if ! wp post list --post_type=page --name=relations --field=ID --allow-root | grep -q '[0-9]'; then
@@ -60,6 +61,17 @@ if ! wp post list --post_type=page --name=relations --field=ID --allow-root | gr
   wp option update page_on_front "$REL_PAGE_ID" --allow-root
 fi
 
+# Create full-page /history/ page if missing
+if ! wp post list --post_type=page --name=history --field=ID --allow-root | grep -q '[0-9]'; then
+  wp post create \
+    --post_type=page \
+    --post_title="塞姆利亚大陆编年史" \
+    --post_name="history" \
+    --post_status=publish \
+    --post_content='[kiseki_history mode="full" default_view="stream" default_density="all"]' \
+    --allow-root
+fi
+
 # Create sample dt_team / org / region wiki posts for auto-link & mini-mode testing
 if ! wp post list --post_type=dt_team --name=van-arkride --field=ID --allow-root | grep -q '[0-9]'; then
   wp post create \
@@ -68,7 +80,7 @@ if ! wp post list --post_type=dt_team --name=van-arkride --field=ID --allow-root
     --post_name="van-arkride" \
     --post_excerpt="首都伊帝斯第八区旧市街经营《亚克莱德解决事务所》的青年地下万事屋。" \
     --post_status=publish \
-    --post_content='<p>本页演示角色百科词条页内嵌 <code>mode="mini"</code> 局部关系网卡片：</p>[kiseki_relation mode="mini" focus="van-arkride" default_arc="kuro" default_view="2d" height="480px" full_url="/relations/"]' \
+    --post_content='<p>本页演示角色百科词条页内嵌 <code>mode="mini"</code> 局部关系网卡片与精简编年史：</p>[kiseki_relation mode="mini" focus="van-arkride" default_arc="kuro" default_view="2d" height="480px" full_url="/relations/"][kiseki_history mode="compact" entity="van-arkride" limit="8"]' \
     --allow-root
 
   wp post create \
@@ -86,7 +98,7 @@ if ! wp post list --post_type=dt_team --name=van-arkride --field=ID --allow-root
     --post_name="spriggan" \
     --post_excerpt="位于伊帝斯旧市街《蒙马特》二楼的地下万事屋事务所。" \
     --post_status=publish \
-    --post_content='[kiseki_relation mode="mini" focus="spriggan" default_arc="kuro" default_view="2d" height="480px" full_url="/relations/"]' \
+    --post_content='[kiseki_relation mode="mini" focus="spriggan" default_arc="kuro" default_view="2d" height="480px" full_url="/relations/"][kiseki_history mode="compact" entity="spriggan" limit="8"]' \
     --allow-root
 fi
 

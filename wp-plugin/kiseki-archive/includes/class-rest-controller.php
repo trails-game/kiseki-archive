@@ -150,7 +150,7 @@ class Kiseki_Relation_Rest_Controller {
 			$manifest = $this->store->get_manifest();
 			$file_url = isset( $manifest['fileUrl'] ) ? esc_url_raw( (string) $manifest['fileUrl'], array( 'http', 'https' ) ) : '';
 		} catch ( Throwable $e ) {
-			error_log( '[kiseki-relation-graph] get_public_graph manifest fallback: ' . $e->getMessage() );
+			error_log( '[kiseki-archive] get_public_graph manifest fallback: ' . $e->getMessage() );
 			$file_url = esc_url_raw( $this->store->format_public_url( KISEKI_RELATION_PLUGIN_URL . 'seed/zemuria.seed.json' ), array( 'http', 'https' ) );
 		}
 		if ( '' === $file_url ) {
@@ -602,7 +602,7 @@ class Kiseki_Relation_Rest_Controller {
 		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
 		} catch ( Throwable $e ) {
-			error_log( '[kiseki-relation-graph] post_admin_patch error: ' . $e->getMessage() );
+			error_log( '[kiseki-archive] post_admin_patch error: ' . $e->getMessage() );
 			return new WP_REST_Response( array( 'message' => '服务器保存图谱变更时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}
@@ -660,7 +660,7 @@ class Kiseki_Relation_Rest_Controller {
 		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
 		} catch ( Throwable $e ) {
-			error_log( '[kiseki-relation-graph] post_admin_import error: ' . $e->getMessage() );
+			error_log( '[kiseki-archive] post_admin_import error: ' . $e->getMessage() );
 			return new WP_REST_Response( array( 'message' => '服务器执行批量导入时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}
@@ -674,10 +674,10 @@ class Kiseki_Relation_Rest_Controller {
 		$actor = $this->resolve_actor();
 
 		try {
-			if ( strlen( $content ) > 15 * 1024 * 1024 ) {
-			throw new InvalidArgumentException( '导入内容体积超过 15MB 安全限制。' );
-		}
-		$base_version = $this->extract_base_version( $params );
+			if ( '' === trim( $file ) ) {
+				throw new InvalidArgumentException( '请指定要回滚的备份文件名。' );
+			}
+			$base_version = $this->extract_base_version( $params );
 			$result       = $this->store->restore_backup( $file, $actor, $base_version );
 			return new WP_REST_Response( $result, 200 );
 		} catch ( Kiseki_Relation_Conflict_Exception $e ) {
@@ -692,7 +692,7 @@ class Kiseki_Relation_Rest_Controller {
 		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
 		} catch ( Throwable $e ) {
-			error_log( '[kiseki-relation-graph] post_admin_restore error: ' . $e->getMessage() );
+			error_log( '[kiseki-archive] post_admin_restore error: ' . $e->getMessage() );
 			return new WP_REST_Response( array( 'message' => '服务器回滚历史备份时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}

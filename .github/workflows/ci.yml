@@ -46,9 +46,12 @@ jobs:
         run: |
           find wp-plugin tests -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/test-json-store.php
+          php tests/test-history-store.php
 
-      - name: Validate graph dataset & topology
-        run: python3 tools/validate_dataset.py
+      - name: Validate graph & history datasets
+        run: |
+          python3 tools/validate_dataset.py
+          python3 tools/validate_history.py
 
       - name: Build standalone web app
         run: npm run build
