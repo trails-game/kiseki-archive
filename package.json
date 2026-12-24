@@ -1,7 +1,7 @@
 {
-  "name": "kiseki-relation-graph",
+  "name": "kiseki-archive",
   "private": true,
-  "version": "1.0.4",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "sync:seed": "node scripts/sync-seed.mjs",
@@ -9,7 +9,7 @@
     "test": "node scripts/run-tests.mjs",
     "dev": "node scripts/sync-seed.mjs && vite --host 0.0.0.0 --port 5173",
     "build": "node scripts/sync-seed.mjs && tsc --noEmit && vite build",
-    "build:wp": "node scripts/sync-seed.mjs && tsc --noEmit && vite build --config vite.viewer.config.ts && vite build --config vite.admin.config.ts",
+    "build:wp": "node scripts/sync-seed.mjs && tsc --noEmit && vite build --config vite.viewer.config.ts && vite build --config vite.history-viewer.config.ts && vite build --config vite.admin.config.ts",
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },
   "dependencies": {

@@ -32,7 +32,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp_html_data:/var/www/html
-      - ./wp-plugin/kiseki-relation-graph:/var/www/html/wp-content/plugins/kiseki-relation-graph
+      - ./wp-plugin/kiseki-archive:/var/www/html/wp-content/plugins/kiseki-archive
       - ./docker/mu-trails-cpts.php:/var/www/html/wp-content/mu-plugins/mu-trails-cpts.php:ro
 
   wpcli:
@@ -51,7 +51,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp_html_data:/var/www/html
-      - ./wp-plugin/kiseki-relation-graph:/var/www/html/wp-content/plugins/kiseki-relation-graph
+      - ./wp-plugin/kiseki-archive:/var/www/html/wp-content/plugins/kiseki-archive
       - ./docker/mu-trails-cpts.php:/var/www/html/wp-content/mu-plugins/mu-trails-cpts.php:ro
       - ./docker/setup-wp.sh:/setup-wp.sh:ro
     entrypoint: ["/bin/sh", "/setup-wp.sh"]

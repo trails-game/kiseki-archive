@@ -13,7 +13,7 @@ mkdir( $kr_tmp_root . '/plugin/seed', 0777, true );
 mkdir( $kr_tmp_root . '/uploads', 0777, true );
 
 define( 'KISEKI_RELATION_PLUGIN_DIR', $kr_tmp_root . '/plugin/' );
-define( 'KISEKI_RELATION_PLUGIN_URL', 'https://example.test/wp-content/plugins/kiseki-relation-graph/' );
+define( 'KISEKI_RELATION_PLUGIN_URL', 'https://example.test/wp-content/plugins/kiseki-archive/' );
 
 $GLOBALS['kr_options']       = array();
 $GLOBALS['kr_deleted_meta']  = array();
@@ -81,7 +81,7 @@ function w3tc_flush_url( string $url ): void {
 	$GLOBALS['kr_flushed_urls'][] = $url;
 }
 
-require_once dirname( __DIR__ ) . '/wp-plugin/kiseki-relation-graph/includes/class-json-store.php';
+require_once dirname( __DIR__ ) . '/wp-plugin/kiseki-archive/includes/class-json-store.php';
 
 function kr_cleanup_dir( string $dir ): void {
 	if ( ! is_dir( $dir ) ) {

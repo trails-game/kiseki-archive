@@ -940,6 +940,7 @@ export const App: React.FC<AppProps> = ({ config }) => {
             allEntities={entities}
             allRelations={relations}
             canEdit={canEdit}
+            historyPageUrl={config?.historyPageUrl}
             onClose={() => {
               setSelectedNodeId(null);
               setSelectedLink(null);

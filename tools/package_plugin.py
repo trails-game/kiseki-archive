@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packages wp-plugin/kiseki-relation-graph into a clean, deterministic WordPress plugin ZIP."""
+"""Packages wp-plugin/kiseki-archive into a clean, deterministic WordPress plugin ZIP."""
 
 import argparse
 import os
@@ -8,20 +8,25 @@ import sys
 import zipfile
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLUGIN_DIR = os.path.join(REPO_ROOT, "wp-plugin", "kiseki-relation-graph")
-MAIN_PHP = os.path.join(PLUGIN_DIR, "kiseki-relation-graph.php")
+PLUGIN_DIR = os.path.join(REPO_ROOT, "wp-plugin", "kiseki-archive")
+MAIN_PHP = os.path.join(PLUGIN_DIR, "kiseki-archive.php")
 PACKAGE_JSON = os.path.join(REPO_ROOT, "package.json")
 
 EXPECTED_REL_FILES = [
-    "kiseki-relation-graph.php",
+    "kiseki-archive.php",
     "includes/class-admin-frontend.php",
     "includes/class-json-store.php",
+    "includes/class-history-store.php",
     "includes/class-rest-controller.php",
+    "includes/class-history-rest-controller.php",
     "assets/viewer.js",
     "assets/viewer.css",
+    "assets/history-viewer.js",
+    "assets/history-viewer.css",
     "assets/admin.js",
     "assets/admin.css",
     "seed/zemuria.seed.json",
+    "seed/history.seed.json",
 ]
 
 
@@ -70,8 +75,8 @@ def read_plugin_version() -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Package kiseki-relation-graph.zip")
-    parser.add_argument("--output", default=os.path.join(REPO_ROOT, "kiseki-relation-graph.zip"))
+    parser = argparse.ArgumentParser(description="Package kiseki-archive.zip")
+    parser.add_argument("--output", default=os.path.join(REPO_ROOT, "kiseki-archive.zip"))
     parser.add_argument("--stamp-version", help="Update plugin version before packaging")
     parser.add_argument("--expect-version", help="Verify plugin version matches expected string")
     args = parser.parse_args()
@@ -94,7 +99,7 @@ def main() -> int:
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel in EXPECTED_REL_FILES:
             src_fp = os.path.join(PLUGIN_DIR, rel)
-            arcname = f"kiseki-relation-graph/{rel}"
+            arcname = f"kiseki-archive/{rel}"
             info = zipfile.ZipInfo(arcname, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16

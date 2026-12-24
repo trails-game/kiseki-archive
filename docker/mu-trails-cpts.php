@@ -68,7 +68,9 @@ add_action(
 	function (): void {
 		echo '<style>
 			.entry-content > .kiseki-relation-mount,
-			.wp-block-post-content > .kiseki-relation-mount {
+			.wp-block-post-content > .kiseki-relation-mount,
+			.entry-content > .kiseki-history-mount,
+			.wp-block-post-content > .kiseki-history-mount {
 				max-width: min(96vw, 1560px) !important;
 				margin-left: auto !important;
 				margin-right: auto !important;
