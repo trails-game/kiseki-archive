@@ -31,12 +31,7 @@ const GameMiniLogo: React.FC<{ game: HistoryGameMilestone }> = ({ game }) => {
     <img
       src={game.logoUrl}
       alt={game.title}
-      className="kh-sec-game-logo"
-      style={
-        loaded
-          ? undefined
-          : { opacity: 0, width: 1, minWidth: 0, padding: 0, background: 'transparent' }
-      }
+      className={`kh-sec-game-logo ${loaded ? 'is-loaded' : 'is-loading'}`}
       loading="lazy"
       onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
